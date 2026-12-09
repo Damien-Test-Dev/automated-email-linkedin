@@ -1,0 +1,76 @@
+✨ Test end-to-end · Cash Management · Cutoff Management : une instruction éligible avant un incident ne conserve pas automatiquement cette éligibilité lorsque son traitement reprend après le cutoff.
+
+Une instruction de paiement entre dans le parcours.
+
+Au moment du contrôle initial, la fenêtre de traitement est encore ouverte.
+
+Le système valide son éligibilité.
+
+Puis un incident interrompt l'étape suivante.
+
+L'instruction reste en attente.
+
+Le service reprend.
+
+Mais entre-temps, l'heure limite applicable a été franchie.
+
+Le mécanisme de recovery retrouve l'instruction et son état précédent.
+
+Il existe alors un risque discret.
+
+Réutiliser la décision d'éligibilité prise avant l'incident comme si elle restait nécessairement valable au moment de la reprise.
+
+La récupération technique peut parfaitement fonctionner.
+
+Le message est retrouvé.
+
+Le traitement redémarre.
+
+Aucune exception n'est levée.
+
+Mais la règle temporelle peut ne plus autoriser le même comportement.
+
+Selon le processus concerné, la reprise doit alors appliquer les contrôles prévus pour cette nouvelle situation.
+
+Le point critique n'est pas simplement de relancer l'instruction.
+
+C'est de savoir si les conditions qui autorisaient sa progression doivent être réévaluées à cette étape.
+
+Pour moi, une recovery fiable ne doit jamais transformer une décision temporelle passée en autorisation permanente par défaut.
+
+🎯 En tant que Product Owner :
+
+« La règle fonctionnelle doit préciser si une instruction interrompue conserve son éligibilité initiale ou si celle-ci doit être réévaluée lors de la reprise du traitement. »
+
+🛠️ En tant que Developer :
+
+« Je dois distinguer l'état technique conservé avant l'incident des conditions d'éligibilité applicables à la reprise, puis exécuter le contrôle prévu avant de poursuivre. »
+
+🙂 En tant que End User :
+
+« Si un incident retarde mon paiement au-delà d'une heure limite, je dois retrouver un résultat cohérent avec les règles de traitement, sans reprise silencieuse dans une fenêtre devenue inapplicable. »
+
+🛡️ En tant que QA :
+
+« Je dois interrompre une instruction alors qu'elle est éligible, faire franchir le cutoff pendant l'incident, puis reprendre le parcours et vérifier que le système applique correctement la règle de revalidation prévue. »
+
+🧭 En tant que Test Manager :
+
+« Je veux couvrir les reprises qui traversent une frontière de cutoff. Un test de recovery exécuté uniquement pendant une fenêtre ouverte laisse un risque de comportement temporel non démontré. »
+
+Votre test de recovery démontre-t-il seulement que l'instruction reprend après l'incident, ou qu'elle reprend avec une décision d'éligibilité toujours conforme à la règle applicable ?
+
+📌 Zone technique.
+
+Recovery : restauration d'un traitement après une interruption.
+
+Cached Decision : résultat d'un contrôle précédemment calculé et conservé.
+
+Eligibility Revalidation : nouvelle vérification des conditions autorisant un traitement.
+
+Time Boundary Crossing : franchissement d'une limite temporelle pendant un parcours.
+
+#SlashingDefectsWithAQualitySword #CashManagement #CutoffManagement #RecoveryTesting #QualityEngineering
+
+Test tri-dimension : harmoniser les visions, verrouiller le parcours, sécuriser la release.
+Chaque jour : defect tracking, performance testing, risk coverage | ⚔️ slashing mode.

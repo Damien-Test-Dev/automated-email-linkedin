@@ -1,0 +1,70 @@
+✨ Test end-to-end · Cash Management · Cutoff Management : deux systèmes peuvent afficher des heures différentes pour le même instant et prendre malgré tout des décisions de cutoff contradictoires.
+
+Une instruction de paiement traverse plusieurs composants.
+
+L'application utilise un fuseau horaire local.
+
+Le serveur enregistre ses événements en UTC.
+
+Un autre système applique un cutoff défini dans le fuseau horaire du canal concerné.
+
+Chaque composant possède une heure.
+
+Chaque horloge peut être correctement synchronisée.
+
+Et pourtant, une erreur reste possible.
+
+La comparaison est effectuée sans conversion correcte.
+
+Un horaire local est interprété comme s'il était exprimé en UTC.
+
+Ou une règle utilise un décalage horaire fixe alors que celui-ci change au cours de l'année.
+
+Le paiement peut alors être déclaré éligible dans un composant et non éligible dans un autre.
+
+Le problème ne vient pas nécessairement d'une mauvaise horloge.
+
+Il vient de la manière dont les instants sont représentés et comparés.
+
+Dans un parcours E2E, une règle temporelle doit produire une décision cohérente, même lorsque les systèmes utilisent des représentations différentes de l'heure.
+
+C'est particulièrement important autour des changements d'heure, lorsque certains décalages ne restent pas constants.
+
+À mes yeux, tester un cutoff sans préciser son fuseau horaire revient à vérifier une règle dont une partie de la définition manque.
+
+🎯 En tant que Product Owner :
+
+« Chaque cutoff doit être associé à un fuseau horaire de référence explicite, afin que son application reste cohérente quel que soit le système depuis lequel l'instruction est consultée ou traitée. »
+
+🛠️ En tant que Developer :
+
+« Je dois représenter les instants de manière non ambiguë, convertir correctement les heures vers le fuseau configuré et éviter les comparaisons reposant sur un décalage fixe non garanti. »
+
+🙂 En tant que End User :
+
+« Lorsque je consulte une heure limite, je dois comprendre à quel fuseau elle correspond et obtenir une décision cohérente, indépendamment de l'endroit où j'utilise l'application. »
+
+🛡️ En tant que QA :
+
+« Je dois exécuter les scénarios de cutoff avec plusieurs fuseaux horaires, vérifier les conversions entre composants et couvrir les périodes de changement d'heure pour démontrer la cohérence des décisions E2E. »
+
+🧭 En tant que Test Manager :
+
+« Je priorise les configurations temporelles qui traversent plusieurs zones ou décalages saisonniers. Une couverture limitée au fuseau du serveur ne suffit pas à démontrer que la règle reste fiable sur l'ensemble du parcours. »
+
+Votre stratégie de test prouve-t-elle que les horloges des systèmes sont synchronisées, ou que leurs différentes représentations du temps conduisent réellement à la même décision de cutoff ?
+
+📌 Zone technique.
+
+UTC : référence temporelle utilisée pour représenter les instants de manière cohérente.
+
+Time Zone : zone définissant les règles de conversion entre heure locale et UTC.
+
+Daylight Saving Time : modification saisonnière de l'heure légale dans certaines zones.
+
+Time Zone Conversion : transformation d'un instant entre différentes représentations horaires.
+
+#SlashingDefectsWithAQualitySword #CashManagement #CutoffManagement #TimeZoneTesting #E2ETesting
+
+Test tri-dimension : harmoniser les visions, verrouiller le parcours, sécuriser la release.
+Chaque jour : defect tracking, performance testing, risk coverage | ⚔️ slashing mode.

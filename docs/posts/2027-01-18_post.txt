@@ -1,0 +1,78 @@
+✨ Test end-to-end · Cash Management · Cutoff Management : un paiement peut respecter toutes les validations techniques et échouer sur une seule seconde mal interprétée à la frontière du cutoff.
+
+Une instruction de paiement arrive dans le système.
+
+Le montant est valide.
+
+La devise est reconnue.
+
+Les informations nécessaires sont présentes.
+
+Les contrôles fonctionnels passent.
+
+Il reste une dernière condition : l'éligibilité à la fenêtre de traitement.
+
+Le système compare l'heure retenue à un cutoff configuré.
+
+Tout semble simple.
+
+Pourtant, une différence minuscule dans la règle peut changer le résultat.
+
+Avant l'heure limite.
+
+Exactement à l'heure limite.
+
+Juste après.
+
+Trois situations très proches.
+
+Mais pas nécessairement trois décisions identiques.
+
+Une comparaison utilisant un opérateur strict au lieu d'un opérateur inclusif peut suffire à créer une divergence avec la règle attendue.
+
+Le paiement peut être considéré comme hors délai alors que les critères configurés le déclarent encore éligible.
+
+Ou l'inverse.
+
+Le risque n'est pas lié à la complexité du parcours.
+
+Il vient d'une condition élémentaire qui n'a pas été vérifiée à ses frontières.
+
+Pour moi, un cutoff ne se teste pas seulement avec une instruction largement en avance. C'est à la limite exacte que la règle doit démontrer sa précision.
+
+🎯 En tant que Product Owner :
+
+« La règle d'éligibilité doit préciser quel événement est évalué et si l'instant exact du cutoff est inclus ou exclu, afin que le résultat soit prévisible. »
+
+🛠️ En tant que Developer :
+
+« Je dois implémenter la comparaison temporelle selon la règle configurée, avec une précision connue et un résultat cohérent entre les composants qui contrôlent l'éligibilité. »
+
+🙂 En tant que End User :
+
+« Lorsque j'envoie une instruction proche de l'heure limite, je dois obtenir un résultat cohérent avec la règle annoncée, sans variation inexpliquée d'une tentative à l'autre. »
+
+🛡️ En tant que QA :
+
+« Je dois tester les instants immédiatement avant, exactement à et immédiatement après le cutoff, puis suivre la décision d'éligibilité et le comportement réel du paiement jusqu'à l'étape concernée. »
+
+🧭 En tant que Test Manager :
+
+« Je considère les frontières temporelles comme une zone de couverture prioritaire. Sans preuve sur ces trois positions, la règle peut sembler validée alors que son comportement le plus sensible reste inconnu. »
+
+Votre campagne valide-t-elle simplement qu'un paiement envoyé avant le cutoff est accepté, ou démontre-t-elle aussi que la décision reste exacte à la frontière même de la règle ?
+
+📌 Zone technique.
+
+Cutoff : heure limite associée à une règle de traitement.
+
+Boundary Value Testing : technique de test ciblant les valeurs situées aux limites d'une condition.
+
+Comparison Operator : opérateur déterminant le résultat d'une comparaison entre valeurs.
+
+Time Precision : niveau de détail utilisé pour représenter et comparer des instants.
+
+#SlashingDefectsWithAQualitySword #CashManagement #CutoffManagement #BoundaryTesting #E2ETesting
+
+Test tri-dimension : harmoniser les visions, verrouiller le parcours, sécuriser la release.
+Chaque jour : defect tracking, performance testing, risk coverage | ⚔️ slashing mode.

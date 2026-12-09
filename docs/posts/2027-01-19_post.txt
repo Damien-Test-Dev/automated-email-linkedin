@@ -1,0 +1,70 @@
+✨ Test end-to-end · Cash Management · Cutoff Management : un paiement reçu après le cutoff peut être techniquement accepté par une API alors qu'il ne doit pas entrer dans la fenêtre de traitement clôturée.
+
+Une instruction arrive après l'heure limite applicable.
+
+L'API vérifie le format.
+
+Les données obligatoires sont présentes.
+
+La requête reçoit une réponse positive.
+
+Le premier test passe.
+
+Mais cette réponse confirme-t-elle seulement la réception technique ?
+
+Ou autorise-t-elle réellement la poursuite du traitement dans la fenêtre actuelle ?
+
+La distinction est essentielle.
+
+Selon les règles du parcours, une instruction hors cutoff peut devoir être refusée, différée ou orientée vers un traitement spécifique.
+
+Ce qui compte, c'est que le système applique la décision prévue.
+
+Un simple contrôle de réponse HTTP ne permet pas de le démontrer.
+
+L'instruction pourrait être enregistrée correctement tout en étant transmise à tort vers un traitement dont la fenêtre est déjà fermée.
+
+Inversement, elle pourrait être rejetée alors qu'une mise en attente était attendue.
+
+Le défaut n'est donc pas nécessairement visible à l'entrée du système.
+
+Il peut apparaître plusieurs étapes plus loin.
+
+Ce qui m'alerte, c'est lorsqu'un succès de réception est interprété comme une validation complète de la règle de cutoff.
+
+🎯 En tant que Product Owner :
+
+« Pour une instruction reçue après le cutoff, le produit doit appliquer le comportement défini : refus, différé ou autre orientation prévue, avec un statut fonctionnel non ambigu. »
+
+🛠️ En tant que Developer :
+
+« Je dois séparer la validation technique de la requête de la décision d'éligibilité, puis empêcher une instruction non éligible d'être transmise à la mauvaise fenêtre de traitement. »
+
+🙂 En tant que End User :
+
+« Si mon instruction arrive trop tard pour le traitement attendu, je dois savoir si elle est refusée ou conservée pour une étape ultérieure, sans confondre réception et exécution. »
+
+🛡️ En tant que QA :
+
+« Je dois injecter une instruction après le cutoff, vérifier la décision prise côté serveur, puis contrôler ses messages, ses états et son orientation réelle dans les composants suivants. »
+
+🧭 En tant que Test Manager :
+
+« Je veux une couverture des différents comportements autorisés après cutoff, avec une preuve E2E que les instructions ne poursuivent pas silencieusement un parcours incompatible avec la règle métier. »
+
+Vos tests s'arrêtent-ils à la réponse positive de l'API, ou vérifient-ils ce que le système fait réellement d'une instruction devenue non éligible à la fenêtre de traitement ?
+
+📌 Zone technique.
+
+API Acknowledgement : confirmation technique de réception ou de prise en charge d'une requête.
+
+Eligibility Check : contrôle déterminant si une opération respecte les conditions applicables.
+
+Deferred Processing : traitement reporté selon une règle définie.
+
+Asynchronous Routing : orientation d'un message vers un traitement qui se poursuit indépendamment de la requête initiale.
+
+#SlashingDefectsWithAQualitySword #CashManagement #CutoffManagement #APItesting #QualityEngineering
+
+Test tri-dimension : harmoniser les visions, verrouiller le parcours, sécuriser la release.
+Chaque jour : defect tracking, performance testing, risk coverage | ⚔️ slashing mode.

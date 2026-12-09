@@ -1,0 +1,78 @@
+✨ Test end-to-end · Cash Management · Cutoff Management : un parcours d'exception peut devenir une faille de contrôle si une instruction hors cutoff y accède sans remplir les conditions prévues.
+
+Une instruction arrive après l'heure limite.
+
+Dans le parcours standard, elle n'est plus éligible à la fenêtre concernée.
+
+Le système applique normalement cette décision.
+
+Mais certains processus peuvent prévoir un traitement d'exception encadré.
+
+Une autorisation spécifique.
+
+Une règle de dérogation configurée.
+
+Ou une intervention opérationnelle réservée à des profils habilités.
+
+Cette possibilité introduit un nouveau risque.
+
+La règle de cutoff fonctionne dans le parcours standard.
+
+Mais elle peut être contournée par un chemin alternatif insuffisamment contrôlé.
+
+Un paramètre d'exception est accepté sans vérification.
+
+Un profil non habilité accède à une action réservée.
+
+Une dérogation est exécutée sans conserver la preuve de son autorisation.
+
+Le traitement peut alors continuer parfaitement.
+
+Mais pas nécessairement dans les conditions attendues.
+
+C'est ce qui rend les tests négatifs essentiels.
+
+Il ne suffit pas de démontrer qu'une exception autorisée fonctionne.
+
+Il faut également démontrer qu'une exception non autorisée ne peut pas produire le même résultat.
+
+Dans le Cash Management, une règle correctement implémentée dans le parcours principal ne garantit pas qu'elle reste protégée dans tous les parcours alternatifs.
+
+Ce que je retiens ici, c'est qu'une exception maîtrisée doit rester exceptionnelle par ses conditions d'accès, et vérifiable par les preuves qu'elle laisse.
+
+🎯 En tant que Product Owner :
+
+« Si le produit prévoit des dérogations au cutoff, leurs conditions d'accès et d'utilisation doivent être explicites, avec une distinction claire entre traitement standard et traitement exceptionnel autorisé. »
+
+🛠️ En tant que Developer :
+
+« Je dois contrôler les autorisations côté serveur, empêcher les paramètres non habilités de contourner la règle et enregistrer les informations nécessaires à la traçabilité de l'exception. »
+
+🙂 En tant que End User :
+
+« Si une instruction nécessite un traitement exceptionnel, je dois savoir si celui-ci est autorisé et disposer d'un résultat compréhensible, sans possibilité de contourner silencieusement les contrôles prévus. »
+
+🛡️ En tant que QA :
+
+« Je dois tester les cas autorisés et refusés, modifier les profils et paramètres d'entrée, puis vérifier que le parcours E2E n'exécute aucune dérogation sans les conditions et preuves attendues. »
+
+🧭 En tant que Test Manager :
+
+« Je priorise les tests négatifs sur les parcours d'exception et j'évalue la suffisance des contrôles d'autorisation et de traçabilité avant d'accepter le risque résiduel pour la release. »
+
+Votre stratégie de test prouve-t-elle uniquement qu'une exception au cutoff peut être exécutée, ou également qu'elle reste impossible lorsque les conditions d'autorisation ne sont pas réunies ?
+
+📌 Zone technique.
+
+Exception Handling : traitement prévu pour une situation sortant du parcours standard.
+
+Authorization Check : vérification des droits nécessaires à une action.
+
+Negative Testing : vérification que les comportements interdits ou invalides sont correctement rejetés.
+
+Audit Trail : historique retraçant les actions, décisions et autorisations associées à une opération.
+
+#SlashingDefectsWithAQualitySword #CashManagement #CutoffManagement #NegativeTesting #TestManagement
+
+Test tri-dimension : harmoniser les visions, verrouiller le parcours, sécuriser la release.
+Chaque jour : defect tracking, performance testing, risk coverage | ⚔️ slashing mode.
