@@ -1,0 +1,72 @@
+✨ Test end-to-end · Cash Management · Observability : tous les voyants peuvent être verts alors qu'une partie des paiements a disparu du champ de vision des équipes techniques.
+
+L'API répond.
+
+La base de données reste disponible.
+
+Les principaux services fonctionnent.
+
+Le monitoring affiche une plateforme stable.
+
+Pourtant, un consommateur asynchrone ne traite plus correctement une partie des événements.
+
+Les nouvelles instructions continuent d'entrer.
+
+Certaines progressent normalement.
+
+D'autres n'apparaissent plus dans les traces attendues après une étape précise.
+
+Et aucun signal suffisamment explicite ne permet d'identifier immédiatement cette rupture.
+
+Pourquoi ?
+
+Parce que les contrôles regardent principalement si les composants sont disponibles.
+
+Pas si le parcours produit toutes les preuves attendues.
+
+Il existe alors un écart entre disponibilité technique et visibilité opérationnelle.
+
+Le système n'est pas entièrement arrêté.
+
+Mais les équipes ne savent plus précisément quelles transactions ont cessé de progresser, ni depuis quel point.
+
+Dans un parcours de paiement, cette perte de visibilité peut retarder l'identification des instructions à investiguer.
+
+Ce qui m'alerte ici, c'est le faux sentiment de maîtrise créé par un monitoring vert lorsque des événements attendus cessent silencieusement d'apparaître.
+
+🎯 En tant que Product Owner :
+
+« Le produit doit permettre d'identifier les instructions dont le parcours ne fournit plus les informations attendues, même si la plateforme reste globalement disponible. »
+
+🛠️ En tant que Developer :
+
+« Je dois compléter les health checks par des contrôles sur les événements attendus, les ruptures de flux et les écarts entre instructions reçues et étapes effectivement observées. »
+
+🙂 En tant que End User :
+
+« Si certains paiements ne progressent plus normalement, les équipes doivent pouvoir les identifier sans attendre que chaque utilisateur signale individuellement une anomalie. »
+
+🛡️ En tant que QA :
+
+« Je dois simuler une défaillance limitée à un sous-ensemble de traitements et vérifier que le monitoring détecte les traces manquantes alors que les autres composants restent opérationnels. »
+
+🧭 En tant que Test Manager :
+
+« Je priorise les scénarios de défaillance partielle qui risquent de rester invisibles. Une plateforme disponible sans capacité fiable à détecter ses parcours incomplets représente une couverture insuffisante. »
+
+Votre monitoring démontre-t-il seulement que les services répondent, ou permet-il de détecter les paiements qui ont silencieusement quitté le parcours observable ?
+
+📌 Zone technique.
+
+Partial Outage : défaillance affectant une partie des fonctionnalités ou traitements d'un système.
+
+Health Check : contrôle de disponibilité ou d'état d'un composant.
+
+Telemetry Gap : absence d'informations de surveillance normalement attendues.
+
+Synthetic Monitoring : vérification du comportement d'un système à l'aide de parcours ou de requêtes contrôlés.
+
+#SlashingDefectsWithAQualitySword #CashManagement #Observability #Monitoring #QualityEngineering
+
+Test tri-dimension : harmoniser les visions, verrouiller le parcours, sécuriser la release.
+Chaque jour : defect tracking, performance testing, risk coverage | ⚔️ slashing mode.

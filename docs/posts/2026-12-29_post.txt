@@ -1,0 +1,72 @@
+✨ Test end-to-end · Cash Management · Observability : cinq composants peuvent parfaitement tracer leurs traitements et rester incapables de démontrer qu'ils parlent du même paiement.
+
+Une instruction est créée.
+
+L'API enregistre sa réception.
+
+Un message rejoint une file asynchrone.
+
+Un service de traitement prend le relais.
+
+Un autre composant actualise le statut.
+
+Chaque système dispose de ses propres identifiants techniques.
+
+Chaque système possède ses logs.
+
+Mais au moment de reconstruire le parcours, les traces ne se rejoignent pas.
+
+L'identifiant initial n'a pas été propagé.
+
+Le consommateur asynchrone utilise uniquement une nouvelle référence.
+
+La relation entre les événements n'est plus observable.
+
+Ce qui semblait être une chaîne de traitement devient une série de fragments indépendants.
+
+Le problème n'est pas nécessairement une instruction perdue.
+
+C'est une continuité de preuve perdue.
+
+Pour investiguer, les équipes doivent alors rechercher par montant, par heure ou par rapprochements approximatifs.
+
+Une démarche fragile lorsque plusieurs paiements présentent des caractéristiques similaires.
+
+À mes yeux, un parcours E2E commence réellement à être observable lorsque les frontières entre systèmes ne cassent plus son identité.
+
+🎯 En tant que Product Owner :
+
+« Le parcours doit conserver un lien fiable avec l'instruction métier d'origine, même lorsqu'elle traverse plusieurs composants ou traitements asynchrones. »
+
+🛠️ En tant que Developer :
+
+« Je dois propager le contexte de corrélation entre les composants et conserver les associations nécessaires lorsque des identifiants techniques différents sont créés. »
+
+🙂 En tant que End User :
+
+« Si je communique la référence d'un paiement, je dois pouvoir obtenir une investigation cohérente sans devoir connaître tous les systèmes qui l'ont traité. »
+
+🛡️ En tant que QA :
+
+« Je dois suivre plusieurs instructions simultanément, y compris à travers une file asynchrone, puis vérifier que les événements de chacune restent correctement associés, sans rupture ni mélange de traces. »
+
+🧭 En tant que Test Manager :
+
+« Je considère les ruptures de corrélation comme un risque E2E à couvrir sur les interfaces et les traitements asynchrones les plus critiques. Sans ce lien, la capacité d'investigation reste insuffisamment démontrée. »
+
+Votre test prouve-t-il que chaque composant possède ses propres traces, ou qu'une instruction reste identifiable de bout en bout malgré tous les changements de contexte technique ?
+
+📌 Zone technique.
+
+Correlation ID : identifiant servant à relier des événements appartenant à une même opération ou interaction.
+
+Trace Context : informations permettant de maintenir le lien entre plusieurs traitements techniques.
+
+Asynchronous Boundary : passage entre composants qui ne s'exécutent pas nécessairement au même moment.
+
+Business Reference : référence permettant d'identifier une instruction métier indépendamment des identifiants internes.
+
+#SlashingDefectsWithAQualitySword #CashManagement #CorrelationID #DistributedTracing #E2ETesting
+
+Test tri-dimension : harmoniser les visions, verrouiller le parcours, sécuriser la release.
+Chaque jour : defect tracking, performance testing, risk coverage | ⚔️ slashing mode.
