@@ -1,0 +1,78 @@
+✨ Test end-to-end · Cash Management · Observability : un Correlation ID peut relier tout un traitement sans permettre d'identifier précisément le paiement qui nécessite une investigation.
+
+Un ensemble d'instructions entre dans le système.
+
+Les composants partagent un identifiant de corrélation commun.
+
+La chaîne technique paraît parfaitement traçable.
+
+Réception.
+
+Distribution.
+
+Traitement.
+
+Retour des résultats.
+
+Mais toutes les instructions n'aboutissent pas nécessairement au même état.
+
+Certaines progressent.
+
+D'autres rencontrent une anomalie.
+
+Et lorsque les équipes consultent les traces, elles retrouvent uniquement le contexte commun du traitement.
+
+La corrélation existe.
+
+La distinction entre les instructions reste insuffisante.
+
+Le risque opérationnel apparaît immédiatement.
+
+Une équipe peut être incapable d'isoler rapidement les paiements concernés.
+
+Elle peut engager une investigation trop large, traiter comme suspectes des instructions qui ne le sont pas ou perdre du temps à rapprocher manuellement les événements.
+
+Ce n'est pas le même problème qu'une rupture de corrélation entre deux systèmes.
+
+Ici, le lien transverse existe.
+
+Mais sa granularité ne permet pas de prendre une décision précise sur chaque instruction.
+
+À mes yeux, l'observabilité ne doit pas seulement relier les composants. Elle doit conserver le niveau d'identification nécessaire pour distinguer les résultats métier.
+
+🎯 En tant que Product Owner :
+
+« Lorsqu'un traitement regroupe plusieurs instructions, le parcours doit permettre de retrouver le résultat de chacune, sans confondre le statut du groupe avec celui d'un paiement individuel. »
+
+🛠️ En tant que Developer :
+
+« Je dois maintenir les relations entre l'identifiant commun du traitement et les références propres aux instructions, y compris lorsque les messages sont répartis ou regroupés entre composants. »
+
+🙂 En tant que End User :
+
+« Si une partie des paiements nécessite une investigation, je dois pouvoir identifier les instructions réellement concernées plutôt que considérer tout le traitement comme incertain. »
+
+🛡️ En tant que QA :
+
+« Je dois exécuter plusieurs instructions sous un même contexte de corrélation, provoquer une anomalie sur une seule d'entre elles et démontrer que les traces permettent d'isoler son parcours sans mélanger les résultats. »
+
+🧭 En tant que Test Manager :
+
+« J'évalue la couverture des scénarios où une corrélation trop générale pourrait élargir inutilement le périmètre d'un incident ou empêcher l'identification des exceptions à traiter. »
+
+Votre Correlation ID permet-il uniquement de retrouver un traitement global, ou de prouver exactement quelles instructions ont réussi et lesquelles nécessitent une action ?
+
+📌 Zone technique.
+
+Correlation ID : identifiant reliant les événements d'un même contexte de traitement.
+
+Parent-Child Correlation : relation entre un traitement global et ses opérations individuelles.
+
+Business Reference : référence propre à une instruction métier.
+
+Trace Granularity : niveau de détail disponible pour distinguer les événements observés.
+
+#SlashingDefectsWithAQualitySword #CashManagement #CorrelationID #Observability #QualityEngineering
+
+Test tri-dimension : harmoniser les visions, verrouiller le parcours, sécuriser la release.
+Chaque jour : defect tracking, performance testing, risk coverage | ⚔️ slashing mode.
