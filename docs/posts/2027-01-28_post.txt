@@ -1,0 +1,84 @@
+✨ Test end-to-end · Cash Management · Cutoff Management : après un incident, reprendre tous les paiements en attente avec le même traitement peut masquer des situations de cutoff pourtant très différentes.
+
+Un incident interrompt le parcours de paiement.
+
+La fenêtre de traitement est encore ouverte.
+
+Plusieurs instructions se trouvent à différentes étapes du système.
+
+Certaines ont déjà franchi le contrôle de cutoff et atteint l'étape attendue.
+
+D'autres attendent encore une décision d'éligibilité.
+
+De nouvelles instructions arrivent pendant la dégradation.
+
+Puis l'heure limite est dépassée.
+
+Le service revient.
+
+Le mécanisme de recovery retrouve un ensemble d'instructions en attente.
+
+Techniquement, elles appartiennent au même backlog.
+
+Métier, elles ne se trouvent pas nécessairement dans la même situation.
+
+Une instruction peut avoir été prise en charge avant la fermeture de la fenêtre.
+
+Une autre peut avoir été reçue à temps sans atteindre l'événement déterminant.
+
+Une troisième peut être arrivée après le cutoff.
+
+Selon les règles du parcours, ces situations peuvent exiger des comportements distincts.
+
+Reprise.
+
+Report.
+
+Contrôle complémentaire.
+
+Ou investigation.
+
+Le risque apparaît lorsque la recovery applique un traitement uniforme à ces instructions sans tenir compte de leur situation réelle par rapport à l'heure limite.
+
+Une reprise techniquement réussie peut alors entraîner des informations de traitement incohérentes ou une mauvaise visibilité sur les paiements encore éligibles.
+
+Les opérations doivent ensuite comprendre quelles instructions peuvent poursuivre leur parcours, lesquelles ont été différées et lesquelles nécessitent une action.
+
+Pour moi, la bonne recovery ne consiste pas simplement à vider un backlog. Elle consiste à reprendre chaque instruction conformément à l'étape qu'elle avait réellement atteinte et aux règles de cutoff applicables.
+
+🎯 En tant que Product Owner :
+
+« Le processus de reprise doit distinguer les instructions selon leur situation au moment de l'incident et les règles de cutoff applicables, afin d'éviter une décision uniforme qui ne correspondrait pas à leur état métier. »
+
+🛠️ En tant que Developer :
+
+« Je dois conserver les événements déterminants du parcours, identifier les instructions nécessitant une nouvelle évaluation et appliquer à chacune le traitement de reprise prévu par la règle métier. »
+
+🙂 En tant que End User :
+
+« Après un incident proche du cutoff, je dois pouvoir identifier les paiements qui poursuivent leur traitement, ceux qui sont différés et ceux qui nécessitent une investigation. »
+
+🛡️ En tant que QA :
+
+« Je dois constituer plusieurs groupes d'instructions avant, pendant et après le franchissement du cutoff, provoquer l'incident, puis vérifier que chaque groupe suit le comportement de recovery attendu et conserve un statut exploitable. »
+
+🧭 En tant que Test Manager :
+
+« Je structure la couverture autour des états transactionnels et des frontières de cutoff. Si la recovery ne permet pas de distinguer les situations métier critiques, je considère le risque opérationnel comme insuffisamment couvert. »
+
+Votre recovery prouve-t-elle simplement que les paiements en attente sont repris, ou que chaque instruction retrouve un traitement conforme à sa situation réelle par rapport au cutoff ?
+
+📌 Zone technique.
+
+Recovery Backlog : ensemble des instructions restant à reprendre ou à examiner après un incident.
+
+Transaction State : état connu d'une instruction dans le parcours.
+
+Cutoff Eligibility : décision déterminant si une instruction respecte les conditions temporelles applicables.
+
+Recovery Classification : distinction des opérations selon leur état et les règles nécessaires à leur reprise.
+
+#SlashingDefectsWithAQualitySword #CashManagement #CutoffManagement #RecoveryTesting #OperationalRisk
+
+Test tri-dimension : harmoniser les visions, verrouiller le parcours, sécuriser la release.
+Chaque jour : defect tracking, performance testing, risk coverage | ⚔️ slashing mode.
