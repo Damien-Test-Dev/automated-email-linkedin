@@ -1,0 +1,68 @@
+✨ Test end-to-end · Cash Management · Resilience & Recovery : rejouer une instruction techniquement valide peut remettre en circulation un paiement que le métier avait décidé de ne plus poursuivre.
+
+Une instruction de paiement reste en attente après un incident.
+
+Pendant l'investigation, l'équipe de trésorerie réévalue la situation.
+
+Le besoin initial a changé.
+
+Dans un parcours permettant encore cette action, une décision de suspension ou d'annulation est enregistrée.
+
+L'instruction ne doit plus poursuivre son traitement.
+
+Puis le service revient.
+
+Un mécanisme de replay retrouve le message initial et tente de reprendre le parcours.
+
+Le message est techniquement exploitable.
+
+Sa structure est correcte.
+
+Sa référence est connue.
+
+Mais son autorisation métier n'est plus nécessairement valable.
+
+C'est là que la résilience peut devenir un risque de contrôle interne.
+
+Une reprise automatique ne doit pas neutraliser une décision métier prise après l'émission du message.
+
+Dans le Cash Management, une instruction techniquement rejouable n'est pas forcément une instruction encore autorisée à produire un mouvement financier.
+
+Mon exigence est claire : la reprise doit respecter la dernière décision métier applicable, pas seulement retrouver une ancienne capacité d'exécution.
+
+🎯 En tant que Product Owner :
+
+« Lorsqu'une instruction a fait l'objet d'une décision de suspension ou d'annulation encore applicable, le replay doit respecter cette décision et empêcher toute reprise fonctionnellement non autorisée. »
+
+🛠️ En tant que Developer :
+
+« Je dois vérifier l'état courant et la version de décision applicable avant de réexécuter le message, puis tracer l'autorisation ou le refus du replay. »
+
+🙂 En tant que End User :
+
+« Si j'ai suspendu une instruction conformément au processus prévu, je dois pouvoir compter sur le fait qu'une reprise technique ne la réactive pas à mon insu. »
+
+🛡️ En tant que QA :
+
+« Je dois placer une instruction en attente, faire intervenir une décision métier avant le replay, puis vérifier que la reprise respecte cette décision et qu'aucun effet financier non autorisé n'est produit. »
+
+🧭 En tant que Test Manager :
+
+« Je considère comme critique tout scénario dans lequel un mécanisme de recovery pourrait contourner une décision de contrôle métier. La couverture doit apporter une preuve défendable avant toute décision de release. »
+
+Votre replay garantit-il seulement la continuité du traitement, ou démontre-t-il également que chaque opération reprise reste conforme à la dernière décision métier autorisée ?
+
+📌 Zone technique.
+
+Replay : réexécution d'un message ou événement antérieur.
+
+Business Authorization : autorisation métier permettant à une opération de progresser.
+
+State Validation : contrôle de l'état courant avant l'exécution d'une action.
+
+Audit Trail : historique retraçant les décisions, événements et actions associés à une opération.
+
+#SlashingDefectsWithAQualitySword #CashManagement #ReplayTesting #BusinessRisk #QualityEngineering
+
+Test tri-dimension : harmoniser les visions, verrouiller le parcours, sécuriser la release.
+Chaque jour : defect tracking, performance testing, risk coverage | ⚔️ slashing mode.
