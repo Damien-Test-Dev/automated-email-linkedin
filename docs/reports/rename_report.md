@@ -1,15 +1,15 @@
 # Rapport de renommage & alignement
-Généré le Sun Dec  6 18:36:04 CET 2026
+Généré le Sun Dec 13 00:52:06 CET 2026
 
 ## Contexte
-- Run: 2026-12-06T18:36:04+01:00
+- Run: 2026-12-13T00:52:06+01:00
 
 ## 1) Conversion images → PNG (si besoin)
 - ✅ aucune conversion nécessaire
 
 ## 2) Diagnostic
-- 📝 posts datés: 217
-- 🖼️ images datées: 217
+- 📝 posts datés: 247
+- 🖼️ images datées: 247
 - 🧩 dates post sans image: 0
 - 📦 images non assignées (non datées): 0
 
