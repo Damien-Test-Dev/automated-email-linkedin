@@ -1,8 +1,8 @@
 # Rapport de renommage & alignement
-Généré le Sun Dec 13 01:47:18 CET 2026
+Généré le Mon Dec 14 00:36:02 CET 2026
 
 ## Contexte
-- Run: 2026-12-13T01:47:18+01:00
+- Run: 2026-12-14T00:36:02+01:00
 
 ## 1) Conversion images → PNG (si besoin)
 - ✅ aucune conversion nécessaire
