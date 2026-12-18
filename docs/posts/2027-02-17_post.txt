@@ -1,0 +1,56 @@
+✨ Test end-to-end · Cash Management · Value Date : une date de valeur déplacée par un jour non ouvré peut rendre un besoin de financement visible trop tard.
+
+Une entreprise prévoit un encaissement destiné à couvrir un paiement à venir.
+
+Dans la prévision, les deux opérations figurent à des dates compatibles.
+
+Puis le calcul de la date de valeur de l'encaissement applique un calendrier spécifique au parcours concerné.
+
+La date attendue est repoussée.
+
+Le paiement à financer, lui, conserve son échéance.
+
+Le calcul de calendrier peut être parfaitement correct. Pourtant, la prévision initiale ne reflète plus le même enchaînement de liquidité.
+
+L'équipe de trésorerie risque de découvrir l'écart au moment de préparer le règlement, alors qu'une décision de financement aurait dû être étudiée plus tôt.
+
+Le sujet central n'est pas de tester tous les jours fériés du monde. C'est de démontrer que la date de valeur réellement calculée est prise en compte dans une dépendance métier.
+
+Ce qui m'alerte, c'est une date ajustée correctement mais invisible dans le scénario de financement qu'elle modifie.
+
+🎯 En tant que Product Owner :
+
+« Lorsque la date de valeur change selon le calendrier applicable, la disponibilité attendue doit être actualisée dans les parcours métier qui en dépendent. »
+
+🛠️ En tant que Developer :
+
+« Je dois conserver le calendrier et la règle utilisés, puis transmettre la date retenue sans substituer une date calendaire générique. »
+
+🙂 En tant que End User :
+
+« Je dois voir suffisamment tôt qu'un encaissement attendu ne couvrira peut-être pas le décaissement prévu à la date initiale. »
+
+🛡️ En tant que QA :
+
+« Je dois construire deux opérations liées, décaler la date de valeur de l'une selon son calendrier et vérifier l'effet dans la vue de financement. »
+
+🧭 En tant que Test Manager :
+
+« Je priorise les combinaisons de dates où une correction de calendrier peut créer un décalage de liquidité et un besoin d'action métier. »
+
+Votre test contrôle-t-il seulement le bon jour ouvré, ou aussi le besoin de financement que ce changement de date peut révéler ?
+
+📌 Zone technique.
+
+Business Calendar : référentiel des jours ouvrés applicables.
+
+Value Date : date d'effet financier selon les conventions de l'opération.
+
+Funding Gap : décalage entre fonds attendus et besoin à couvrir.
+
+Dependent Transaction : opération dont le traitement dépend d'une autre.
+
+#SlashingDefectsWithAQualitySword #CashManagement #ValueDate #LiquidityManagement #E2ETesting
+
+Test tri-dimension : harmoniser les visions, verrouiller le parcours, sécuriser la release.
+Chaque jour : defect tracking, performance testing, risk coverage | ⚔️ slashing mode.

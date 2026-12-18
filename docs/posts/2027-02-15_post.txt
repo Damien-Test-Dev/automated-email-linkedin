@@ -1,0 +1,52 @@
+✨ Test end-to-end · Cash Management · Value Date : une date de valeur calculée correctement peut fausser une prévision de trésorerie si elle est présentée comme une disponibilité de fonds confirmée.
+
+Une instruction de paiement reçoit sa date de valeur selon les règles applicables.
+
+Le calcul est juste. Le format est valide. Le statut progresse.
+
+Puis cette date alimente un tableau de suivi de trésorerie.
+
+Problème : la date de valeur prévue et la disponibilité effective des fonds ne sont pas nécessairement la même information.
+
+Si le système ne distingue pas date attendue, traitement confirmé et mouvement réellement constaté, une prévision peut devenir une certitude injustifiée.
+
+Une autre sortie de fonds peut alors être arbitrée sur une position mal interprétée.
+
+Pour moi, tester le calcul ne suffit plus : il faut tester la signification métier du résultat là où une décision se prend.
+
+🎯 En tant que Product Owner :
+
+« La date de valeur doit être restituée avec son statut et sa signification, sans être assimilée automatiquement à une disponibilité confirmée des fonds. »
+
+🛠️ En tant que Developer :
+
+« Je dois tracer la règle appliquée, l'origine de la date et les confirmations disponibles, puis éviter qu'un champ prévisionnel soit exposé comme un fait établi. »
+
+🙂 En tant que End User :
+
+« Pour préparer mes décaissements, je dois distinguer la date prévue de l'effet financier réellement confirmé. »
+
+🛡️ En tant que QA :
+
+« Je dois tester une date calculée correctement mais non encore confirmée, puis contrôler son traitement dans les vues de trésorerie jusqu'à la décision métier. »
+
+🧭 En tant que Test Manager :
+
+« Je priorise les parcours où une date prévue peut influencer un arbitrage de liquidité et j'évalue la couverture des preuves et des états incertains. »
+
+Votre E2E valide-t-il uniquement une date exacte, ou la fiabilité de la décision financière prise à partir de cette date ?
+
+📌 Zone technique.
+
+Value Date : date d'effet financier définie selon les règles applicables.
+
+Expected Value Date : date de valeur attendue avant confirmation du résultat.
+
+Cash Forecast : prévision des mouvements et besoins de trésorerie.
+
+Data Lineage : traçabilité de l'origine et des transformations d'une donnée.
+
+#SlashingDefectsWithAQualitySword #CashManagement #ValueDate #LiquidityRisk #E2ETesting
+
+Test tri-dimension : harmoniser les visions, verrouiller le parcours, sécuriser la release.
+Chaque jour : defect tracking, performance testing, risk coverage | ⚔️ slashing mode.

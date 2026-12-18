@@ -1,0 +1,56 @@
+✨ Test end-to-end · Cash Management · Value Date : après un incident, recalculer une date de valeur sans restituer le changement peut rendre obsolète une décision de trésorerie déjà prise.
+
+Une instruction possède une date de valeur attendue.
+
+Le parcours s'interrompt avant sa finalisation.
+
+Pendant l'incident, la trésorerie organise ses paiements sur cette information, encore présentée comme prévisionnelle.
+
+Le service revient. Selon la règle applicable, la recovery conserve ou recalcule la date.
+
+Le paiement reprend, mais les opérations n'ont pas nécessairement connaissance de la date désormais retenue.
+
+Une décision de liquidité peut rester fondée sur l'ancienne hypothèse.
+
+Ce défaut ne se limite pas à la reprise technique : il concerne la traçabilité d'un changement qui exige parfois une nouvelle décision métier.
+
+La récupération n'est donc pas terminée lorsque le statut progresse. Elle doit rendre visible toute modification pertinente de l'effet financier attendu.
+
+Pour moi, la bonne recovery protège autant la continuité du paiement que la qualité de l'information utilisée après l'incident.
+
+🎯 En tant que Product Owner :
+
+« Une modification de date de valeur après incident doit être compréhensible et signalée aux opérations concernées, selon les règles du parcours. »
+
+🛠️ En tant que Developer :
+
+« Je dois conserver la date initiale, la décision de conservation ou de recalcul et la date finalement appliquée, avec leurs événements associés. »
+
+🙂 En tant que End User :
+
+« Si la reprise modifie l'échéance financière attendue, je dois le voir avant de confirmer mes arbitrages de trésorerie. »
+
+🛡️ En tant que QA :
+
+« Je dois injecter l'incident après le premier calcul, faire évoluer le contexte temporel et vérifier la cohérence des dates et des informations métier après reprise. »
+
+🧭 En tant que Test Manager :
+
+« Je cible les scénarios où la recovery modifie une donnée ayant déjà servi à planifier un décaissement, et j'évalue les contrôles d'information et de correction. »
+
+Votre recovery démontre-t-elle seulement la reprise du paiement, ou aussi la fiabilité des décisions prises à partir de sa date de valeur après incident ?
+
+📌 Zone technique.
+
+Recovery : reprise du traitement après interruption.
+
+Value Date Recalculation : nouvelle détermination de la date applicable.
+
+Audit Trail : historique des décisions et modifications enregistrées.
+
+Operational Notification : information transmise aux équipes concernées.
+
+#SlashingDefectsWithAQualitySword #CashManagement #ValueDate #RecoveryTesting #OperationalRisk
+
+Test tri-dimension : harmoniser les visions, verrouiller le parcours, sécuriser la release.
+Chaque jour : defect tracking, performance testing, risk coverage | ⚔️ slashing mode.

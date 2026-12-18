@@ -1,0 +1,54 @@
+✨ Test end-to-end · Cash Management · Value Date : un paiement reporté après cutoff peut conserver une ancienne date de valeur dans les prévisions et déclencher un mauvais arbitrage de trésorerie.
+
+Une instruction est préparée avec une date de valeur attendue.
+
+Le cutoff est franchi. Le parcours applique la règle prévue et recalcule la date pour une fenêtre ultérieure.
+
+Le traitement technique est conforme.
+
+Mais le suivi opérationnel a déjà intégré le décaissement à la date initiale.
+
+Le paiement apparaît alors sur deux horizons différents : celui de la transaction et celui de la prévision de cash.
+
+Résultat possible : une équipe réserve trop tôt de la liquidité, ou planifie un autre paiement sans voir l'engagement reporté.
+
+Le problème n'est pas le cutoff en lui-même. C'est l'absence de réconciliation entre la nouvelle date de valeur et les décisions déjà préparées.
+
+À mes yeux, un recalcul n'est maîtrisé que si son impact métier est visible jusqu'au pilotage de trésorerie.
+
+🎯 En tant que Product Owner :
+
+« Tout changement de date de valeur doit être identifiable et alimenter les vues concernées, sans effacer l'historique de la décision initiale. »
+
+🛠️ En tant que Developer :
+
+« Je dois enregistrer l'ancienne et la nouvelle date, leur motif et la version applicable, puis propager ce changement aux systèmes destinataires. »
+
+🙂 En tant que End User :
+
+« Si un décaissement glisse vers une autre date, je dois pouvoir adapter ma prévision sans compter deux fois le même engagement. »
+
+🛡️ En tant que QA :
+
+« Je dois franchir le cutoff, provoquer le recalcul et comparer la transaction, les flux transmis et la vue de trésorerie pour une même référence métier. »
+
+🧭 En tant que Test Manager :
+
+« Je cible les changements de date susceptibles d'affecter la liquidité prévisionnelle et j'arbitre les écarts de synchronisation avant la release. »
+
+Votre campagne prouve-t-elle seulement que la date est recalculée, ou que ce changement ne conduit pas à une mauvaise décision de trésorerie ?
+
+📌 Zone technique.
+
+Cutoff : heure limite applicable au traitement considéré.
+
+Value Date Adjustment : adaptation de la date de valeur selon une règle.
+
+Forecast Reconciliation : rapprochement entre prévisions et informations actualisées.
+
+Change History : historique des modifications d'une donnée.
+
+#SlashingDefectsWithAQualitySword #CashManagement #ValueDate #CutoffManagement #QualityEngineering
+
+Test tri-dimension : harmoniser les visions, verrouiller le parcours, sécuriser la release.
+Chaque jour : defect tracking, performance testing, risk coverage | ⚔️ slashing mode.
