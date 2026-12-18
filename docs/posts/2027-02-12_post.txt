@@ -1,0 +1,86 @@
+✨ Test end-to-end · Cash Management · Value Date : un paiement peut réussir toutes ses étapes techniques et rester fonctionnellement incorrect parce que sa date de valeur est mauvaise.
+
+Une instruction de paiement est initiée.
+
+Les contrôles passent.
+
+Le calcul de date s'exécute.
+
+Le message est transmis.
+
+Les composants suivants acceptent les informations.
+
+Le statut final attendu est atteint.
+
+Le scénario automatisé passe au vert.
+
+Tout semble conforme.
+
+Mais la date de valeur présente dans le résultat ne correspond pas à celle attendue selon les règles du parcours.
+
+La particularité de cette anomalie est qu'elle peut traverser l'ensemble du système sans rencontrer de résistance.
+
+Le champ est correctement renseigné.
+
+Le format est valide.
+
+Les interfaces acceptent la donnée.
+
+Chaque composant transmet la même date.
+
+La cohérence technique semble parfaite.
+
+Pourtant, tous les systèmes peuvent partager la même information incorrecte.
+
+C'est le risque des contrôles fondés uniquement sur la présence, le format et la transmission d'une donnée.
+
+Ils démontrent que celle-ci circule.
+
+Pas qu'elle est juste.
+
+Pour révéler le défaut, le test doit disposer d'un résultat attendu défini indépendamment du système testé.
+
+Il doit vérifier la date réellement calculée, celle transmise aux composants suivants et celle finalement restituée.
+
+Et lorsqu'une information de confirmation externe est disponible, la comparaison doit respecter la signification de la date fournie, sans confondre date de valeur, date de traitement et date de règlement.
+
+Dans le Cash Management, une date incorrecte peut nécessiter une investigation ou une correction opérationnelle, même si le paiement a progressé sans erreur technique.
+
+Pour moi, un test E2E n'est pas réussi parce que tous les composants sont d'accord. Il doit aussi démontrer qu'ils sont d'accord sur la bonne donnée.
+
+🎯 En tant que Product Owner :
+
+« Les critères d'acceptation doivent définir la date de valeur attendue selon les règles applicables, et pas uniquement vérifier que le parcours atteint un statut final. »
+
+🛠️ En tant que Developer :
+
+« Je dois préserver la signification de la date entre les composants, empêcher les transformations non prévues et conserver les informations nécessaires pour expliquer toute différence constatée. »
+
+🙂 En tant que End User :
+
+« Même lorsque mon paiement est correctement traité, je dois pouvoir retrouver une date de valeur cohérente avec les conditions attendues et identifier toute divergence nécessitant une vérification. »
+
+🛡️ En tant que QA :
+
+« Je dois construire une référence indépendante de dates attendues, puis vérifier les valeurs calculées, persistées et transmises sur tout le parcours, y compris lorsque les statuts techniques sont tous au vert. »
+
+🧭 En tant que Test Manager :
+
+« Je considère les contrôles d'exactitude de la date de valeur comme une couverture fonctionnelle essentielle. Si la campagne valide les statuts sans démontrer la justesse des dates, le risque résiduel doit être explicité avant la release. »
+
+Votre stratégie E2E démontre-t-elle seulement que les systèmes transmettent tous la même date de valeur, ou qu'ils transmettent réellement la bonne date ?
+
+📌 Zone technique.
+
+Value Date : date représentant l'effet financier attendu selon les règles applicables à l'opération.
+
+Functional Assertion : vérification comparant un résultat observé à un résultat métier attendu.
+
+End-to-End Data Validation : contrôle de l'exactitude d'une donnée sur l'ensemble de son parcours.
+
+Data Mismatch : divergence entre une valeur observée et sa valeur attendue ou de référence.
+
+#SlashingDefectsWithAQualitySword #CashManagement #ValueDate #E2ETesting #TestManagement
+
+Test tri-dimension : harmoniser les visions, verrouiller le parcours, sécuriser la release.
+Chaque jour : defect tracking, performance testing, risk coverage | ⚔️ slashing mode.

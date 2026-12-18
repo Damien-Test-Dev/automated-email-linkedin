@@ -1,0 +1,84 @@
+✨ Test end-to-end · Cash Management · Value Date : une date correctement calculée par le système peut être fausse si ce n'est pas la bonne règle métier qui a été appliquée.
+
+Une instruction de paiement entre dans le parcours.
+
+Le montant est valide.
+
+La devise est reconnue.
+
+Les données obligatoires sont présentes.
+
+Le système doit déterminer une date de valeur.
+
+Un composant exécute le calcul.
+
+Le résultat est enregistré.
+
+Aucune exception technique.
+
+Aucune erreur de format.
+
+Le test pourrait passer au vert.
+
+Pourtant, plusieurs éléments peuvent intervenir dans la détermination de cette date, selon les conventions et les règles du parcours concerné.
+
+La date demandée.
+
+La date de traitement.
+
+Le type d'opération.
+
+Les paramètres du produit ou du canal.
+
+Le système peut parfaitement exécuter une formule.
+
+Mais si les paramètres utilisés ne correspondent pas à la règle applicable, le résultat reste incorrect.
+
+C'est là que se situe le piège.
+
+Un test qui vérifie uniquement la présence d'une date démontre que le champ est renseigné.
+
+Un test qui vérifie uniquement son format démontre que la donnée est techniquement valide.
+
+Aucun des deux ne prouve que la date de valeur attendue a réellement été déterminée.
+
+Dans un parcours de paiement, cette divergence peut ensuite être propagée vers d'autres composants sans provoquer la moindre erreur technique.
+
+Pour moi, un calcul n'est pas validé parce qu'il retourne une valeur. Il l'est lorsque cette valeur correspond à un résultat attendu établi indépendamment du calcul testé.
+
+🎯 En tant que Product Owner :
+
+« Les règles permettant de déterminer la date de valeur doivent être explicites et associées à des critères d'acceptation vérifiables, afin que le résultat attendu ne dépende pas d'une interprétation technique. »
+
+🛠️ En tant que Developer :
+
+« Je dois identifier la règle appliquée, les paramètres utilisés et la date produite, puis conserver les informations nécessaires pour expliquer le résultat du calcul. »
+
+🙂 En tant que End User :
+
+« Lorsque je consulte une instruction, je dois retrouver une date de valeur cohérente avec les conditions applicables à mon paiement, sans devoir deviner comment elle a été déterminée. »
+
+🛡️ En tant que QA :
+
+« Je dois construire des jeux de données avec des dates attendues calculées indépendamment, puis comparer les résultats à chaque étape du parcours pour démontrer que la bonne règle a été appliquée et propagée. »
+
+🧭 En tant que Test Manager :
+
+« Je priorise les variantes de règles susceptibles de produire une date incorrecte sans erreur technique visible, et j'exige une preuve fonctionnelle du calcul plutôt qu'un simple contrôle de présence du champ. »
+
+Votre stratégie E2E valide-t-elle seulement que le système calcule une date de valeur, ou démontre-t-elle que cette date est réellement celle attendue par la règle métier applicable ?
+
+📌 Zone technique.
+
+Value Date : date à laquelle une opération produit l'effet financier défini par les conventions applicables.
+
+Business Rule : règle fonctionnelle déterminant le comportement attendu d'un traitement.
+
+Expected Result : résultat établi à partir d'une référence indépendante du système testé.
+
+Data Propagation : transmission d'une donnée entre les composants d'un parcours.
+
+#SlashingDefectsWithAQualitySword #CashManagement #ValueDate #E2ETesting #QualityEngineering
+
+Test tri-dimension : harmoniser les visions, verrouiller le parcours, sécuriser la release.
+Chaque jour : defect tracking, performance testing, risk coverage | ⚔️ slashing mode.

@@ -1,0 +1,82 @@
+✨ Test end-to-end · Cash Management · Value Date : une date de valeur peut être correctement ajustée par un algorithme et rester incorrecte parce que le système consulte le mauvais calendrier.
+
+Une instruction de paiement est créée.
+
+Le système dispose d'une date initiale.
+
+La règle prévoit un ajustement lorsque certaines dates ne sont pas admissibles au traitement attendu.
+
+Le moteur consulte un calendrier.
+
+Il identifie les jours ouvrés.
+
+Il applique la règle de décalage configurée.
+
+Une nouvelle date est calculée.
+
+Techniquement, le mécanisme fonctionne.
+
+Mais le calendrier utilisé correspond-il réellement à celui qui s'applique à cette opération ?
+
+Un jour peut être ouvré dans un calendrier et non ouvré dans un autre.
+
+Un calendrier peut dépendre du canal, de la devise, de la place ou des conventions du produit concerné.
+
+Et si le système utilise une configuration inadaptée, le calcul peut produire une date parfaitement valide dans le mauvais référentiel.
+
+Aucune exception n'apparaît.
+
+Le format est correct.
+
+L'algorithme d'ajustement a bien été exécuté.
+
+La date est persistée.
+
+Pourtant, le résultat attendu n'est pas respecté.
+
+Le défaut se situe alors dans la sélection du référentiel utilisé pour déterminer la date de valeur.
+
+Ce type d'anomalie est particulièrement intéressant pour le QA.
+
+Un test utilisant toujours des jours ouvrés ordinaires peut ne jamais exposer le problème.
+
+Il faut confronter le calcul à des dates pour lesquelles les calendriers produisent des résultats différents.
+
+Pour moi, tester une date de valeur sans vérifier le calendrier réellement appliqué revient à vérifier une formule sans contrôler ses paramètres.
+
+🎯 En tant que Product Owner :
+
+« Les règles de calcul doivent identifier les calendriers applicables à chaque type de traitement afin que la date de valeur attendue soit déterminée à partir du bon référentiel. »
+
+🛠️ En tant que Developer :
+
+« Je dois rendre explicite le calendrier sélectionné, sa configuration et la règle d'ajustement appliquée, puis tracer la date obtenue après calcul. »
+
+🙂 En tant que End User :
+
+« Si la date de valeur est ajustée, je dois retrouver une date cohérente avec les règles du paiement concerné, même lorsqu'un jour non ouvré intervient dans le calcul. »
+
+🛡️ En tant que QA :
+
+« Je dois utiliser des jeux de données couvrant jours ouvrés, jours non ouvrés et calendriers différents, puis comparer les dates produites avec les résultats attendus pour démontrer que le bon référentiel est utilisé de bout en bout. »
+
+🧭 En tant que Test Manager :
+
+« Je priorise les combinaisons de calendriers et de règles d'ajustement susceptibles de produire des divergences silencieuses. La couverture doit vérifier la sélection du référentiel autant que le résultat du calcul. »
+
+Votre stratégie de test valide-t-elle seulement que les jours non ouvrés sont pris en compte, ou démontre-t-elle que la date de valeur est calculée avec le calendrier réellement applicable à l'opération ?
+
+📌 Zone technique.
+
+Business Calendar : référentiel identifiant les jours ouvrés et non ouvrés selon un contexte donné.
+
+Non-Business Day : journée considérée comme non ouvrée par le calendrier applicable.
+
+Date Adjustment Rule : règle définissant comment une date doit être ajustée.
+
+Calendar Configuration : paramètres permettant de sélectionner et d'appliquer un calendrier.
+
+#SlashingDefectsWithAQualitySword #CashManagement #ValueDate #BusinessCalendar #SoftwareTesting
+
+Test tri-dimension : harmoniser les visions, verrouiller le parcours, sécuriser la release.
+Chaque jour : defect tracking, performance testing, risk coverage | ⚔️ slashing mode.

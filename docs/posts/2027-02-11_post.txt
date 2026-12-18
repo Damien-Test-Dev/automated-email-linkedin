@@ -1,0 +1,88 @@
+✨ Test end-to-end · Cash Management · Value Date : une recovery peut restaurer correctement une instruction de paiement tout en réintroduisant une date de valeur qui ne correspond plus à la situation attendue.
+
+Une instruction entre dans le système.
+
+La date de valeur est déterminée.
+
+Le résultat est enregistré.
+
+Le traitement commence.
+
+Puis un incident interrompt le parcours avant son achèvement.
+
+L'instruction reste en attente.
+
+Le mécanisme de recovery intervient plus tard.
+
+Le système retrouve les données précédemment enregistrées.
+
+Il restaure l'état technique.
+
+Il reprend le traitement.
+
+Les composants répondent correctement.
+
+Mais un point reste à contrôler.
+
+La date de valeur initialement déterminée doit-elle être conservée ou réévaluée au moment de cette reprise ?
+
+La réponse dépend des règles applicables au parcours concerné.
+
+Dans certains scénarios, conserver la date est le comportement attendu.
+
+Dans d'autres, une nouvelle détermination peut être nécessaire.
+
+Le défaut apparaît lorsque cette décision est prise implicitement par le mécanisme technique de reprise, sans respecter la règle fonctionnelle.
+
+Le système peut réutiliser une ancienne date sans vérification.
+
+Ou recalculer une date alors que la valeur initiale devait être conservée.
+
+Dans les deux cas, la recovery peut sembler réussie.
+
+L'instruction est retrouvée.
+
+Le traitement reprend.
+
+Le statut progresse.
+
+Mais la donnée Value Date peut ne plus correspondre au résultat attendu.
+
+Ce qui m'intéresse dans ce scénario, c'est la différence entre récupérer une donnée enregistrée et démontrer qu'elle reste fonctionnellement correcte au moment où le parcours reprend.
+
+🎯 En tant que Product Owner :
+
+« La règle de reprise doit préciser dans quelles conditions la date de valeur est conservée ou recalculée, afin que la recovery ne modifie pas silencieusement le résultat attendu. »
+
+🛠️ En tant que Developer :
+
+« Je dois distinguer la date enregistrée avant l'incident de la décision applicable à la reprise, puis tracer toute conservation ou modification effectuée par le système. »
+
+🙂 En tant que End User :
+
+« Après une interruption, je dois retrouver une date de valeur cohérente avec les règles de mon paiement, sans qu'une reprise technique produise un changement inexpliqué. »
+
+🛡️ En tant que QA :
+
+« Je dois interrompre le parcours après le calcul initial, reprendre l'instruction dans différents contextes temporels, puis vérifier que la date est conservée ou recalculée conformément aux règles et reste cohérente entre les composants. »
+
+🧭 En tant que Test Manager :
+
+« J'intègre les dates de valeur aux critères de couverture des scénarios de recovery. Une reprise techniquement réussie ne suffit pas lorsque l'intégrité des données métier n'est pas démontrée. »
+
+Votre campagne de recovery valide-t-elle simplement que le paiement reprend après l'incident, ou démontre-t-elle que sa date de valeur reste correcte après la reprise ?
+
+📌 Zone technique.
+
+Recovery : reprise d'un traitement après une interruption.
+
+Persisted Value : valeur enregistrée afin d'être conservée au-delà d'une étape de traitement.
+
+Date Recalculation : nouvelle détermination d'une date selon les règles applicables.
+
+Data Integrity : conservation de l'exactitude et de la cohérence d'une donnée pendant son traitement.
+
+#SlashingDefectsWithAQualitySword #CashManagement #ValueDate #RecoveryTesting #E2ETesting
+
+Test tri-dimension : harmoniser les visions, verrouiller le parcours, sécuriser la release.
+Chaque jour : defect tracking, performance testing, risk coverage | ⚔️ slashing mode.

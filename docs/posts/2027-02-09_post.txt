@@ -1,0 +1,80 @@
+✨ Test end-to-end · Cash Management · Value Date : un paiement peut être correctement orienté après le cutoff tout en conservant une date de valeur qui ne correspond plus au traitement prévu.
+
+Une instruction de paiement est préparée.
+
+Le système détermine une date de valeur initiale.
+
+Cette date est enregistrée avec l'instruction.
+
+Puis le traitement progresse.
+
+L'heure limite applicable est franchie.
+
+Dans ce parcours, les règles prévoient une nouvelle fenêtre de traitement et une réévaluation de la date de valeur.
+
+Le composant chargé du routage applique correctement la décision.
+
+L'instruction rejoint la fenêtre prévue.
+
+Le contrôle de cutoff fonctionne.
+
+Mais la date enregistrée au début du parcours n'est pas actualisée partout.
+
+Un composant possède la nouvelle date.
+
+Un autre conserve l'ancienne.
+
+L'interface restitue encore la valeur initiale.
+
+Le système présente alors une situation incohérente sans nécessairement déclencher d'erreur.
+
+Le paiement est bien orienté.
+
+La date de valeur ne reflète pas partout cette orientation.
+
+C'est une différence essentielle avec un simple défaut de cutoff.
+
+Ici, la décision temporelle peut être correcte.
+
+C'est la conséquence de cette décision sur la donnée Value Date qui ne l'est plus.
+
+Pour démontrer le comportement attendu, il faut donc suivre la date de valeur avant et après l'application de la règle, puis vérifier sa cohérence jusqu'aux composants concernés.
+
+Ce que je challenge ici, c'est le fait de considérer une règle temporelle comme entièrement testée sans vérifier les données qu'elle est censée modifier.
+
+🎯 En tant que Product Owner :
+
+« Lorsqu'une règle de cutoff entraîne une nouvelle date de valeur, le produit doit garantir que la date applicable est cohérente dans les statuts et informations restitués par le parcours. »
+
+🛠️ En tant que Developer :
+
+« Je dois distinguer la date initialement calculée de la date finalement applicable, puis assurer la mise à jour et la propagation de cette dernière dans les composants concernés. »
+
+🙂 En tant que End User :
+
+« Si mon paiement change de fenêtre de traitement, je dois retrouver la date de valeur correspondant à cette nouvelle situation, sans informations contradictoires entre les écrans. »
+
+🛡️ En tant que QA :
+
+« Je dois comparer deux instructions situées de part et d'autre du cutoff, vérifier la décision de traitement et contrôler que la date de valeur résultante est correctement recalculée ou conservée selon la règle, puis propagée de bout en bout. »
+
+🧭 En tant que Test Manager :
+
+« Je veux couvrir les transitions de fenêtre où la date de valeur peut changer. Une validation du routage sans contrôle de la donnée finale laisse une partie du risque E2E non démontrée. »
+
+Votre campagne prouve-t-elle seulement que le cutoff oriente correctement les paiements, ou qu'il laisse également une date de valeur cohérente dans l'ensemble du parcours ?
+
+📌 Zone technique.
+
+Cutoff : heure limite applicable à une règle ou fenêtre de traitement.
+
+Value Date Adjustment : modification de la date de valeur selon une règle applicable.
+
+Data Consistency : cohérence d'une information entre plusieurs composants.
+
+State Propagation : diffusion d'une décision ou d'un changement d'état dans le parcours.
+
+#SlashingDefectsWithAQualitySword #CashManagement #ValueDate #CutoffManagement #E2ETesting
+
+Test tri-dimension : harmoniser les visions, verrouiller le parcours, sécuriser la release.
+Chaque jour : defect tracking, performance testing, risk coverage | ⚔️ slashing mode.
