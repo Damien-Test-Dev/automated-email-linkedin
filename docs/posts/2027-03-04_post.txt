@@ -1,0 +1,70 @@
+✨ Test end-to-end · Cash Management · Payment Lifecycle : afficher Executed ne suffit pas si le paiement a atteint cet état par une transition que le modèle n’autorise pas.
+
+Une instruction suit normalement plusieurs étapes.
+
+Created.
+
+Pending.
+
+Accepted.
+
+Puis, lorsque les conditions prévues sont réunies, Executed.
+
+Mais un traitement alternatif intervient.
+
+Un événement de reprise arrive directement sur le composant chargé d’actualiser le statut.
+
+Celui-ci reconnaît l’événement et enregistre Executed.
+
+Le résultat est techniquement valide.
+
+Pourtant, dans notre scénario, la transition exigée par le modèle n’a pas été démontrée.
+
+Une étape obligatoire a pu être contournée.
+
+Le problème n’est pas le libellé Executed en lui-même. Il vient du chemin suivi pour l’atteindre.
+
+Dans un système de paiement, le contrôle d’un état ne peut pas être séparé du contrôle des transitions qui le rendent légitime.
+
+Selon l’architecture, certains raccourcis peuvent être explicitement autorisés ; d’autres doivent être refusés.
+
+Ce sont les règles du modèle qui doivent trancher, et les tests doivent apporter la preuve.
+
+Ce que je retiens : un état final d’étape correct ne compense pas une transition interdite.
+
+🎯 En tant que Product Owner :
+
+« Le modèle doit préciser quelles transitions peuvent conduire à Executed et lesquelles nécessitent obligatoirement une étape intermédiaire. »
+
+🛠️ En tant que Developer :
+
+« Je dois faire appliquer les règles de transition à toutes les voies de mise à jour, y compris les traitements alternatifs et asynchrones. »
+
+🙂 En tant que End User :
+
+« Lorsque le système annonce Executed, je dois pouvoir compter sur un parcours conforme aux contrôles nécessaires à cette étape. »
+
+🛡️ En tant que QA :
+
+« Je dois injecter un événement conduisant directement à Executed depuis un état non autorisé et vérifier le refus de transition ainsi que l’absence d’effet de bord. »
+
+🧭 En tant que Test Manager :
+
+« Je veux une matrice de transitions testée sur les parcours standards et alternatifs ; un statut attendu ne suffit pas si les contrôles du cycle sont contournables. »
+
+Votre campagne valide-t-elle uniquement la présence du statut Executed, ou démontre-t-elle que toutes les voies permettant de l’atteindre respectent les transitions autorisées ?
+
+📌 Zone technique.
+
+Executed : état d’exécution dont la portée exacte dépend du modèle de paiement.
+
+Transition Matrix : tableau des passages autorisés entre états.
+
+Transition Bypass : contournement d’une étape normalement requise.
+
+Side Effect : conséquence produite par une opération sur le système.
+
+#SlashingDefectsWithAQualitySword #CashManagement #PaymentLifecycle #StateMachine #SoftwareTesting
+
+Test tri-dimension : harmoniser les visions, verrouiller le parcours, sécuriser la release.
+Chaque jour : defect tracking, performance testing, risk coverage | ⚔️ slashing mode.

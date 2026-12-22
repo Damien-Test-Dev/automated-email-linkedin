@@ -1,0 +1,64 @@
+✨ Test end-to-end · Cash Management · Payment Lifecycle : un paiement peut exister dans le système sans être autorisé à quitter l’état Created.
+
+Une instruction est saisie.
+
+Le système lui attribue une référence.
+
+L’objet est enregistré.
+
+Le statut devient Created.
+
+L’écran affiche une création réussie.
+
+Pourtant, ce premier état ne signifie pas que le paiement remplit déjà les conditions nécessaires à l’étape suivante.
+
+Un contrôle peut rester à effectuer.
+
+Une information obligatoire pour la transition peut encore manquer.
+
+Une autorisation peut être attendue.
+
+Le risque apparaît lorsqu’un événement technique fait progresser l’instruction sans vérifier les conditions de passage prévues par le modèle d’états.
+
+L’objet existe. Mais la transition n’est pas légitime.
+
+Dans le Cash Management, une telle divergence peut déclencher trop tôt une étape de traitement ou rendre le statut présenté aux opérations trompeur.
+
+Pour moi, tester Created ne consiste pas seulement à prouver que l’instruction est enregistrée. Il faut aussi prouver ce qui lui interdit encore de progresser.
+
+🎯 En tant que Product Owner :
+
+« Je veux des critères explicites pour quitter Created, afin qu’une instruction simplement enregistrée ne soit pas assimilée à une instruction prête pour la suite. »
+
+🛠️ En tant que Developer :
+
+« Je dois contrôler les préconditions de transition côté serveur et refuser tout changement d’état qui ne respecte pas le modèle défini. »
+
+🙂 En tant que End User :
+
+« Quand mon paiement est créé, je dois comprendre ce qui est terminé et ce qui reste nécessaire avant qu’il puisse progresser. »
+
+🛡️ En tant que QA :
+
+« Je dois créer une instruction avec une précondition non satisfaite, déclencher l’événement de progression et démontrer que l’état reste Created sans effet indésirable. »
+
+🧭 En tant que Test Manager :
+
+« Je veux couvrir les transitions autorisées et refusées dès le premier état, car une entrée incorrecte dans le cycle compromet la fiabilité des statuts suivants. »
+
+Votre scénario prouve-t-il uniquement qu’un paiement peut être créé, ou aussi qu’il ne peut pas progresser avant de remplir les conditions prévues ?
+
+📌 Zone technique.
+
+Created : état indiquant que l’objet paiement a été créé selon le modèle du système.
+
+State Machine : modèle définissant les états et les transitions possibles.
+
+Transition Guard : condition devant être satisfaite avant un changement d’état.
+
+Invalid Transition : passage d’état non autorisé par le modèle.
+
+#SlashingDefectsWithAQualitySword #CashManagement #PaymentLifecycle #StateMachine #E2ETesting
+
+Test tri-dimension : harmoniser les visions, verrouiller le parcours, sécuriser la release.
+Chaque jour : defect tracking, performance testing, risk coverage | ⚔️ slashing mode.
