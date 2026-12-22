@@ -1,0 +1,56 @@
+✨ Test end-to-end · Cash Management · Value Date : une date de valeur décalée d’un jour peut transformer une anomalie discrète en coût de financement réel.
+
+Une entreprise mobilise des fonds pour couvrir un décaissement important.
+
+La date de valeur attendue est intégrée aux conditions de l’opération.
+
+Le système calcule une autre date.
+
+Le paiement poursuit son parcours. Aucun rejet. Aucun incident visible.
+
+Mais selon les conventions applicables, cette journée d’écart peut modifier la période retenue pour calculer des intérêts ou un coût de financement.
+
+Le montant principal reste identique.
+
+L’impact économique, lui, peut changer.
+
+Ce risque est difficile à détecter avec des contrôles limités au format de date et au statut final.
+
+À mes yeux, la bonne question n’est pas seulement de savoir si le calcul fonctionne, mais si son résultat protège les conditions financières réellement attendues.
+
+🎯 En tant que Product Owner :
+
+« Les critères d’acceptation doivent relier la date de valeur aux conventions du produit et rendre explicites les situations où un écart peut créer un coût financier. »
+
+🛠️ En tant que Developer :
+
+« Je dois tracer les paramètres de calcul, la convention appliquée et la date retenue, sans confondre date de traitement et date d’effet financier. »
+
+🙂 En tant que End User :
+
+« Pour arbitrer mon financement, je dois identifier une date de valeur différente de celle attendue avant qu’elle ne fausse l’évaluation du coût de l’opération. »
+
+🛡️ En tant que QA :
+
+« Je dois établir une date attendue indépendante du système, injecter un cas d’écart et vérifier le résultat ainsi que ses conséquences calculables selon les conventions du scénario. »
+
+🧭 En tant que Test Manager :
+
+« Je priorise les combinaisons montant, durée et convention où une erreur de date peut devenir financièrement significative, puis j’arbitre le risque résiduel pour la release. »
+
+Votre Quality Gate démontre-t-il simplement que la date de valeur est calculée, ou qu’elle respecte les conditions financières sur lesquelles repose la décision de trésorerie ?
+
+📌 Zone technique.
+
+Value Date : date d’effet financier définie par les conventions applicables.
+
+Interest Convention : règle précisant comment les intérêts sont déterminés.
+
+Funding Cost : coût associé à la mobilisation de liquidité.
+
+Expected Result : valeur de référence établie indépendamment du système testé.
+
+#SlashingDefectsWithAQualitySword #CashManagement #ValueDate #FundingCost #E2ETesting
+
+Test tri-dimension : harmoniser les visions, verrouiller le parcours, sécuriser la release.
+Chaque jour : defect tracking, performance testing, risk coverage | ⚔️ slashing mode.

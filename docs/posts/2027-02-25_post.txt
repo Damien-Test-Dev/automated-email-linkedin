@@ -1,0 +1,62 @@
+✨ Test end-to-end · Cash Management · Value Date : récupérer un paiement après incident ne donne pas automatiquement le droit de rétablir son ancienne date de valeur comme si rien ne s’était passé.
+
+Une instruction devait produire son effet financier à une date définie.
+
+Un incident interrompt son parcours.
+
+Le traitement reprend après cette date.
+
+Le système retrouve l’instruction initiale et sa valeur persistée.
+
+L’ancienne date est encore présente.
+
+La tentation technique est simple : la conserver, pour retrouver le résultat initialement prévu.
+
+Mais une date de valeur rétroactive peut nécessiter des conditions, des validations ou des traitements particuliers selon le produit et les conventions applicables.
+
+Une recovery ne doit pas décider seule d’un effet financier rétroactif.
+
+À défaut, une correction peut affecter les calculs financiers, l’auditabilité de l’opération ou les contrôles d’approbation.
+
+Le risque n’est donc plus seulement la cohérence de la date après reprise.
+
+C’est la légitimité de la décision qui autorise son maintien ou sa modification.
+
+À mes yeux, remettre un système en service ne doit jamais effacer les responsabilités attachées à une date d’effet financier.
+
+🎯 En tant que Product Owner :
+
+« Les règles doivent préciser quand une date initiale peut être conservée, quand un nouvel effet doit être déterminé et quelles approbations sont nécessaires. »
+
+🛠️ En tant que Developer :
+
+« Je dois distinguer la date historique de la date applicable après reprise et tracer la décision autorisant toute modification à effet rétroactif. »
+
+🙂 En tant que End User :
+
+« Si un paiement est repris après l’échéance initiale, je dois connaître la date retenue et le processus de validation avant toute correction ayant un effet financier. »
+
+🛡️ En tant que QA :
+
+« Je dois reprendre une instruction après sa date initiale et vérifier les contrôles d’autorisation, la date finalement appliquée et la traçabilité du choix effectué. »
+
+🧭 En tant que Test Manager :
+
+« Je traite la rétroactivité non autorisée comme un risque de gouvernance et je présente les limites de couverture aux responsables habilités avant le Go/No-Go. »
+
+Votre recovery démontre-t-elle seulement que le paiement reprend, ou que toute décision sur sa date de valeur reste autorisée, traçable et financièrement justifiable ?
+
+📌 Zone technique.
+
+Recovery : reprise du traitement après incident.
+
+Back Value Dating : application d’une date de valeur antérieure, lorsque les règles l’autorisent.
+
+Approval Control : vérification des autorisations nécessaires.
+
+Audit Trail : historique permettant de retracer décisions et modifications.
+
+#SlashingDefectsWithAQualitySword #CashManagement #ValueDate #OperationalRisk #ReleaseReadiness
+
+Test tri-dimension : harmoniser les visions, verrouiller le parcours, sécuriser la release.
+Chaque jour : defect tracking, performance testing, risk coverage | ⚔️ slashing mode.

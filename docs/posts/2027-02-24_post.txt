@@ -1,0 +1,60 @@
+✨ Test end-to-end · Cash Management · Value Date : une trésorerie centralisée peut afficher un solde consolidé rassurant alors que les dates de valeur empêchent de mobiliser les fonds au moment requis.
+
+Un groupe suit sa liquidité auprès de plusieurs entités et banques.
+
+Les soldes sont agrégés dans une vision consolidée.
+
+Une entité doit financer un paiement important.
+
+Une autre présente un excédent de trésorerie.
+
+Sur le tableau de bord, les montants semblent se compenser.
+
+Mais les opérations ne partagent pas nécessairement les mêmes calendriers et dates de valeur.
+
+Un encaissement peut produire son effet financier plus tard que prévu selon le calendrier applicable à son parcours.
+
+Un transfert interne peut lui-même dépendre d’une fenêtre distincte.
+
+Le solde consolidé reste mathématiquement juste, sans prouver que la liquidité est mobilisable au bon endroit, au bon moment.
+
+La conséquence peut être un recours évitable à un financement court terme, ou un engagement à réexaminer.
+
+Pour moi, consolider les montants sans consolider leur disponibilité temporelle ne suffit pas à démontrer une position de trésorerie exploitable.
+
+🎯 En tant que Product Owner :
+
+« La vue consolidée doit distinguer les montants observés des fonds réellement mobilisables à la date nécessaire, selon les conventions des opérations concernées. »
+
+🛠️ En tant que Developer :
+
+« Je dois conserver la source, le calendrier applicable et la date de valeur de chaque flux, sans transformer une agrégation de soldes en disponibilité garantie. »
+
+🙂 En tant que End User :
+
+« Avant de financer une entité à partir d’une autre, je dois identifier les décalages de date qui empêchent l’utilisation des fonds dans le calendrier prévu. »
+
+🛡️ En tant que QA :
+
+« Je dois construire des flux sur plusieurs calendriers, contrôler leurs dates de valeur et vérifier ce que la vue consolidée permet réellement de conclure sur la liquidité mobilisable. »
+
+🧭 En tant que Test Manager :
+
+« Je priorise les scénarios multi-entités où une mauvaise lecture des dates peut créer un besoin de financement ou conduire à une décision de concentration inadaptée. »
+
+Votre stratégie E2E valide-t-elle uniquement la consolidation des soldes, ou la capacité à mobiliser la liquidité à la date requise pour financer les engagements du groupe ?
+
+📌 Zone technique.
+
+Business Calendar : référentiel des jours ouvrés applicables.
+
+Value Date : date d’effet financier selon les règles de l’opération.
+
+Cash Concentration : organisation visant à centraliser ou regrouper la liquidité.
+
+Available Liquidity : fonds mobilisables selon les conditions réellement applicables.
+
+#SlashingDefectsWithAQualitySword #CashManagement #ValueDate #LiquidityManagement #E2ETesting
+
+Test tri-dimension : harmoniser les visions, verrouiller le parcours, sécuriser la release.
+Chaque jour : defect tracking, performance testing, risk coverage | ⚔️ slashing mode.
